@@ -6,11 +6,12 @@ This is the repository of a service that says something about tomorrow's electri
 
 ## Start
 
-1. **Your copy.** In the page of the template, press *Use this template*, *Create a new repository*. It has to be **public**: no names, no passwords, and in your GitHub account, *Settings*, *Emails*, tick *Keep my email addresses private*. In the *Settings* of the repository, *Collaborators*, add the rest of the team. All of you: *Watch*, *All Activity*, so that you get the warnings.
-2. **Your task.** In `settings.json` write the number of your team and what you predict (`target`): `renewable`, `wind`, `solar`, `hydro`, `gas`, `demand` or `co2`. In `.github/workflows/daily.yml`, change the minute, as it says there.
-3. **The first prediction.** In the tab *Actions*, choose *daily* and press *Run workflow*. A couple of minutes later there is a new line in `predictions.csv`. From now on it happens by itself every day.
-4. **On the Internet.** The one who made the copy signs up in [render.com](https://render.com) with the GitHub account: you do not need a card. Press *New*, *Web Service*, and choose your repository. Language: *Docker*. Instance type: *Free*. In *Advanced*, health check path: `/health`. When it is made, in its *Settings*, change *Auto-Deploy* to *After CI Checks Pass*.
-5. **Tell the course where you are.** In [the repository of the data](https://github.com/ceferra/edm-energy-data), *Issues*, *New issue*, fill in the form *Our team*. That evening your team is in [the table of the services](https://github.com/ceferra/edm-energy-data/blob/main/STATUS.md).
+1. **Hide your email.** All of you, before anything else: in your GitHub account, *Settings*, *Emails*, tick *Keep my email addresses private* and *Block command line pushes that expose my email*. If not, your address goes into the first change, and everybody can see it. The name of your profile is seen too.
+2. **Your copy.** In the page of the template, press *Use this template*, *Create a new repository*. It has to be **public**: no names, no passwords. In the *Settings* of the repository, *Collaborators*, add the rest of the team. All of you: *Watch*, *All Activity*, so that you get the warnings.
+3. **Your task.** In `settings.json` write the number of your team and what you predict (`target`): `renewable`, `wind`, `solar`, `hydro`, `gas`, `demand` or `co2`. In `.github/workflows/daily.yml`, change the minute, as it says there.
+4. **The first prediction.** In the tab *Actions*, choose *daily* and press *Run workflow*. A couple of minutes later there is a new line in `predictions.csv`. From now on it happens by itself every day.
+5. **On the Internet.** The one who made the copy signs up in [render.com](https://render.com) with the GitHub account: you do not need a card. Press *New*, *Web Service*, and choose your repository. Language: *Docker*. Instance type: *Free*. In *Advanced*, health check path: `/health`. When it is made, in its *Settings*, change *Auto-Deploy* to *After CI Checks Pass*.
+6. **Tell the course where you are.** In [the repository of the data](https://github.com/ceferra/edm-energy-data), *Issues*, *New issue*, fill in the form *Our team*. That evening your team is in [the table of the services](https://github.com/ceferra/edm-energy-data/blob/main/STATUS.md).
 
 ## Work
 
@@ -48,5 +49,6 @@ One file for everybody: <https://github.com/ceferra/edm-energy-data>. It explain
 - **The page takes a minute or two.** The free computer is small, and it goes to sleep after 15 minutes without visits.
 - **The page does not show today's prediction.** It keeps what it reads for ten minutes.
 - **`git push` is rejected.** The daily run has written in the repository: `git pull --rebase`, and again.
+- **`git push` says that it would publish a private email.** In your computer, `git config --global user.email` and the private address that GitHub gives you in *Settings*, *Emails*. Then `git commit --amend --reset-author --no-edit`, and push again.
 - **The new version is worse.** In `settings.json`, write the name of the old one and push.
 - **You want to repeat an old day.** You need the file of that day: in the repository of the data, open `data.csv`, *History*, the day that you want, *View file* and *Raw*, and copy the address. Then `TODAY=2027-05-06 DATA=address python daily.py`. In Windows, first `$env:TODAY="2027-05-06"`, then `$env:DATA="address"`, and then `python daily.py`.
