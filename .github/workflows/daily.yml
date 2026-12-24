@@ -1,0 +1,31 @@
+# Every day, one prediction for tomorrow. The hours are UTC: in May, two less than in Spain.
+name: daily
+on:
+  schedule:
+    - cron: "38 10 * * *"      # write the number of your team instead of the first 10, so that we do not all go at once
+    - cron: "10 15 * * *"      # once more in the afternoon, because GitHub sometimes skips a turn
+  workflow_dispatch:           # and the button "Run workflow"
+permissions:
+  contents: write              # it saves predictions.csv in your repository
+concurrency: daily
+jobs:
+  predict:
+    if: github.repository != 'ceferra/edm-project-template'    # the template itself predicts nothing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python daily.py
+      - name: Save the prediction
+        run: |
+          git config user.name "daily run"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predictions.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily prediction [skip render]"
+          git pull --rebase --autostash
+          git push
