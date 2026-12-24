@@ -1,6 +1,6 @@
 {
   "team": "38",
   "target": "renewable",
-  "model": "v3",
+  "model": "v1",
   "data": "https://raw.githubusercontent.com/ceferra/edm-energy-data/main/data.csv"
 }
