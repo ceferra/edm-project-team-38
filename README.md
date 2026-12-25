@@ -10,7 +10,11 @@ This is the repository of a service that says something about tomorrow's electri
 2. **Your copy.** In the page of the template, press *Use this template*, *Create a new repository*. It has to be **public**: no names, no passwords. In the *Settings* of the repository, *Collaborators*, add the rest of the team. All of you: *Watch*, *All Activity*, so that you get the warnings.
 3. **Your task.** In `settings.json` write the number of your team and what you predict (`target`): `renewable`, `wind`, `solar`, `hydro`, `gas`, `demand` or `co2`. In `.github/workflows/daily.yml`, change the minute, as it says there.
 4. **The first prediction.** In the tab *Actions*, choose *daily* and press *Run workflow*. A couple of minutes later there is a new line in `predictions.csv`. From now on it happens by itself every day.
-5. **On the Internet.** The one who made the copy signs up in [render.com](https://render.com) with the GitHub account: you do not need a card. Press *New*, *Web Service*, *GitHub*. GitHub asks where to install Render: your account, *Only select repositories*, and this one. Now it is in the list: choose it. Language: *Docker*. Compute: *Free*. **Look at the price before you go on: the plan that comes marked is not the free one, and it has to say $0.** In *Advanced*, health check path: `/health`, and *Auto-Deploy*: *After CI Checks Pass*. Press *Deploy web service*. In a minute or two your page is at the address that you see there.
+5. **On the Internet.** The one who made the copy signs up in [render.com](https://render.com) with the GitHub account: you do not need a card.
+   - Press *New*, *Web Service*, *GitHub*. GitHub asks where to install Render: choose your account, *Only select repositories*, and your copy. Now your copy is in the list: press it.
+   - Language: *Docker*. Compute: *Free*. **The plan that comes marked costs money: before you go on, look down and see that it says $0.**
+   - In *Advanced*, health check path: `/health`, and *Auto-Deploy*: *After CI Checks Pass*.
+   - Press *Deploy web service*. In a minute or two, your page is at the address that you see there.
 6. **Tell the course where you are.** In [the repository of the data](https://github.com/ceferra/edm-energy-data), *Issues*, *New issue*, fill in the form *Our team*. That evening your team is in [the table of the services](https://github.com/ceferra/edm-energy-data/blob/main/STATUS.md).
 
 ## Work
@@ -46,7 +50,8 @@ One file for everybody: <https://github.com/ceferra/edm-energy-data>. It explain
 ## If something does not work
 
 - **The daily run is red.** Open it in *Actions* and read the last lines. GitHub also sends an email to the person who changed the hour in `daily.yml`.
-- **The page takes a minute or two.** The free computer is small, and it goes to sleep after 15 minutes without visits.
+- **Render says that a deploy has failed.** The old version stays. Open it in *Deploys* and read the last lines.
+- **The page takes half a minute to open.** The free computer goes to sleep after 15 minutes without visits, and the first visit wakes it up. While it sleeps, it forgets the files that your service has written there: what you want to keep goes in the repository.
 - **The page does not show today's prediction.** It keeps what it reads for ten minutes.
 - **`git push` is rejected.** The daily run has written in the repository: `git pull --rebase`, and again.
 - **`git push` says that it would publish a private email.** In your computer, `git config --global user.email` and the private address that GitHub gives you in *Settings*, *Emails*. Then `git commit --amend --reset-author --no-edit`, and push again.
